@@ -1,0 +1,17 @@
+---
+interface Props {
+    items: readonly string[];
+    size?: 'small' | 'regular';
+}
+const { items, size = 'small' } = Astro.props;
+const TEXT_SIZE_BY_SIZE = Object.freeze({ small: 'text-[15px]', regular: 'text-base' });
+---
+
+<ul class="space-y-1">
+    {items.map((item) => (
+        <li class:list={['flex gap-3 py-1 text-ink-soft', TEXT_SIZE_BY_SIZE[size]]}>
+            <span aria-hidden="true" class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+            <span>{item}</span>
+        </li>
+    ))}
+</ul>

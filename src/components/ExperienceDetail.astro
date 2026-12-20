@@ -1,0 +1,61 @@
+---
+import BulletList from './BulletList.astro';
+import Tags from './Tags.astro';
+import { EMPLOYERS, EXPERIENCE_TEXT, experiencePath, type Employer } from '../data/experience';
+import { ROUTES, SECTION_IDS } from '../data/site';
+
+interface Props {
+    employer: Employer;
+}
+const { employer } = Astro.props;
+const position = EMPLOYERS.indexOf(employer);
+const nextEmployer = EMPLOYERS[(position + 1) % EMPLOYERS.length];
+---
+
+<div class="pt-16 pb-10 sm:pt-20">
+    <h1 class="mb-3 font-display text-5xl leading-none font-bold tracking-tight">
+        {EXPERIENCE_TEXT.heading}
+    </h1>
+    <p class="max-w-[620px] text-lg text-muted">{EXPERIENCE_TEXT.intro}</p>
+</div>
+<div class="flex flex-wrap items-start gap-8 pb-24">
+    <nav aria-label={EXPERIENCE_TEXT.rolesLabel} class="w-full flex-[1_1_280px] md:max-w-[340px]">
+        <ul class="flex flex-col gap-2">
+            {EMPLOYERS.map((each) => (
+                <li>
+                    <a
+                        href={experiencePath(each)}
+                        aria-current={each === employer ? 'page' : undefined}
+                        class="block rounded-2xl border border-line px-4.5 py-4 hover:border-accent aria-[current=page]:border-selected-line aria-[current=page]:bg-surface"
+                    >
+                        <span class="block font-semibold">{each.name}</span>
+                        <span class="block text-sm text-muted">{each.shortDates}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </nav>
+    <article class="min-w-0 flex-[999_1_560px] rounded-3xl border border-line bg-surface p-6 sm:p-11">
+        <p class="mb-2 text-[15px] font-medium text-accent">
+            {`${employer.dates} · ${employer.location}`}
+        </p>
+        <h2 class="mb-1.5 font-display text-4xl font-bold tracking-tight">{employer.name}</h2>
+        <p class="mb-5 text-lg text-muted">{employer.tagline}</p>
+        <Tags tags={employer.stack} />
+        {employer.roles.map((role) => (
+            <section class="mt-7">
+                <h3 class="font-display text-[21px] font-bold">{role.title}</h3>
+                <p class="mb-1.5 text-sm text-muted">{role.dates}</p>
+                <BulletList items={role.highlights} size="regular" />
+            </section>
+        ))}
+        <div class="mt-7 flex flex-wrap justify-between gap-3 border-t border-line pt-5 font-medium">
+            <a href={`${ROUTES.home}#${SECTION_IDS.projects}`} class="hover:text-accent">
+                {EXPERIENCE_TEXT.projectsLink}
+            </a>
+            <a href={experiencePath(nextEmployer)} class="text-accent hover:text-ink">
+                {`${EXPERIENCE_TEXT.nextPrefix} ${nextEmployer.name} →`}
+            </a>
+        </div>
+    </article>
+</div>

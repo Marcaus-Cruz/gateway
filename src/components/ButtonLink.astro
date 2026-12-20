@@ -1,0 +1,23 @@
+---
+interface Props {
+    href: string;
+    variant?: 'primary' | 'secondary';
+    download?: boolean;
+}
+const { href, variant = 'primary', download = false } = Astro.props;
+const CLASSES_BY_VARIANT = Object.freeze({
+    primary: 'bg-accent text-accent-ink hover:bg-ink hover:text-ground',
+    secondary: 'border border-line-strong text-ink hover:border-accent hover:text-accent',
+});
+---
+
+<a
+    href={href}
+    download={download || undefined}
+    class:list={[
+        'inline-flex min-h-12 items-center rounded-full px-6 font-semibold',
+        CLASSES_BY_VARIANT[variant],
+    ]}
+>
+    <slot />
+</a>

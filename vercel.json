@@ -1,0 +1,30 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": "astro",
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+        {
+            "source": "/experience/ee",
+            "destination": "/experience/exponential-entertainment",
+            "permanent": true
+        },
+        {
+            "source": "/experience/caaml",
+            "destination": "/experience/western-washington-university",
+            "permanent": true
+        },
+        {
+            "source": "/experience/puf",
+            "destination": "/experience/western-washington-university",
+            "permanent": true
+        },
+        { "source": "/experience/centurylink", "destination": "/experience", "permanent": true },
+        { "source": "/projects", "destination": "/#projects", "permanent": true },
+        { "source": "/projects/:slug", "destination": "/#projects", "permanent": true },
+        { "source": "/contact", "destination": "/#contact", "permanent": true },
+        { "source": "/resume", "destination": "/Marcaus_Cruz_Resume.pdf", "permanent": false }
+    ]
+}

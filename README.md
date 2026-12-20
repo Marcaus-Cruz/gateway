@@ -1,33 +1,26 @@
 # gateway
 
-This template should help get you started developing with Vue 3 in Vite.
+Source for [marcauscruz.com](https://marcauscruz.com): a static site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), deployed on Vercel from `master`.
 
-## Recommended IDE Setup
-
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Commands
 
 ```sh
 npm install
+npm run dev      # local server at http://localhost:4321
+npm run build    # type-check, then build static pages into dist/
+npm run preview  # serve dist/
+npm run format   # Prettier
 ```
 
-### Compile and Hot-Reload for Development
+## Where things live
 
-```sh
-npm run dev
-```
+| What                                                 | File                               |
+| ---------------------------------------------------- | ---------------------------------- |
+| Name, links, homepage copy, highlight numbers        | `src/data/site.ts`                 |
+| Projects (one `defineProject` entry each)            | `src/data/projects.ts`             |
+| Employers and roles (each gets `/experience/<slug>`) | `src/data/experience.ts`           |
+| Skills                                               | `src/data/skills.ts`               |
+| Colours and fonts                                    | `src/styles/global.css` (`@theme`) |
+| Redirects from the old site's URLs                   | `vercel.json`                      |
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+Adding a project or a job is adding an entry to its registry; no page needs editing. Images go in `src/assets/images` and are resized and converted to WebP at build time.

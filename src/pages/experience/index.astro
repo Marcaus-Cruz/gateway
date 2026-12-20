@@ -1,0 +1,12 @@
+---
+import ExperienceDetail from '../../components/ExperienceDetail.astro';
+import { EMPLOYERS, EXPERIENCE_TEXT } from '../../data/experience';
+import { SITE } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const [latestEmployer] = EMPLOYERS;
+---
+
+<BaseLayout title={`${EXPERIENCE_TEXT.heading} · ${SITE.name}`}>
+    <ExperienceDetail employer={latestEmployer!} />
+</BaseLayout>
