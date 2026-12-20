@@ -11,7 +11,8 @@ interface Props {
     description?: string;
 }
 const { title = SITE.title, description = SITE.description } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href;
+const HTML_EXTENSION = /(index)?\.html$/;
+const canonicalUrl = new URL(Astro.url.pathname.replace(HTML_EXTENSION, ''), SITE.url).href;
 const previewImage = await getImage({ src: portrait, width: 640, format: 'jpg' });
 const previewImageUrl = new URL(previewImage.src, SITE.url).href;
 ---

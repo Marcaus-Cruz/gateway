@@ -14,7 +14,7 @@ export const SECTION_IDS = Object.freeze({
 });
 
 export const SITE = Object.freeze({
-    url: 'https://marcauscruz.com',
+    url: 'https://www.marcauscruz.com',
     name: 'Marcaus Cruz',
     title: 'Marcaus Cruz, Software Engineer',
     description:

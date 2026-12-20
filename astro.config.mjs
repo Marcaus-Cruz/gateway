@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-    site: 'https://marcauscruz.com',
+    site: 'https://www.marcauscruz.com',
     trailingSlash: 'never',
     build: { format: 'file' },
     vite: { plugins: [tailwindcss()] },
