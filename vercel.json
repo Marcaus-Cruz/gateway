@@ -21,10 +21,40 @@
             "destination": "/experience/western-washington-university",
             "permanent": true
         },
-        { "source": "/experience/centurylink", "destination": "/experience", "permanent": true },
-        { "source": "/projects", "destination": "/#projects", "permanent": true },
-        { "source": "/projects/:slug", "destination": "/#projects", "permanent": true },
-        { "source": "/contact", "destination": "/#contact", "permanent": true },
-        { "source": "/resume", "destination": "/Marcaus_Cruz_Resume.pdf", "permanent": false }
+        {
+            "source": "/experience/centurylink",
+            "destination": "/experience",
+            "permanent": true
+        },
+        {
+            "source": "/projects",
+            "destination": "/#projects",
+            "permanent": true
+        },
+        {
+            "source": "/projects/:slug",
+            "destination": "/#projects",
+            "permanent": true
+        },
+        {
+            "source": "/contact",
+            "destination": "/#contact",
+            "permanent": true
+        },
+        {
+            "source": "/resume",
+            "destination": "/Marcaus_Cruz_Resume.pdf",
+            "permanent": false
+        }
+    ],
+    "rewrites": [
+        {
+            "source": "/fruit-force",
+            "destination": "https://fruit-force.vercel.app/fruit-force/"
+        },
+        {
+            "source": "/fruit-force/:path*",
+            "destination": "https://fruit-force.vercel.app/fruit-force/:path*"
+        }
     ]
 }
