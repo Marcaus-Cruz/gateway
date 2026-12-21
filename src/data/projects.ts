@@ -32,7 +32,7 @@ export const PROJECT_CATEGORY_HEADINGS = Object.freeze({
 
 /** Where each live app is served. Fruit Force is proxied under this site; the others have subdomains. */
 export const APP_URLS = Object.freeze({
-    fruitForce: '/fruit-force',
+    fruitForce: '/fruit-force/',
     chickySandieReviews: 'https://chicky.marcauscruz.com',
     familiaTrackilia: 'https://familia.marcauscruz.com',
     northwestBiofuel: 'https://www.nwbiofuel.com',
