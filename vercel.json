@@ -43,6 +43,10 @@
     ],
     "rewrites": [
         {
+            "source": "/fruit-force/",
+            "destination": "https://fruit-force.vercel.app/"
+        },
+        {
             "source": "/fruit-force/:path*",
             "destination": "https://fruit-force.vercel.app/:path*"
         }
