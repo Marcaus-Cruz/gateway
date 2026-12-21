@@ -4,7 +4,6 @@
     "buildCommand": "npm run build",
     "outputDirectory": "dist",
     "cleanUrls": true,
-    "trailingSlash": false,
     "redirects": [
         {
             "source": "/experience/ee",
@@ -35,16 +34,17 @@
             "source": "/contact",
             "destination": "/#contact",
             "permanent": true
+        },
+        {
+            "source": "/fruit-force",
+            "destination": "/fruit-force/",
+            "permanent": true
         }
     ],
     "rewrites": [
         {
-            "source": "/fruit-force",
-            "destination": "https://fruit-force.vercel.app/fruit-force/"
-        },
-        {
             "source": "/fruit-force/:path*",
-            "destination": "https://fruit-force.vercel.app/fruit-force/:path*"
+            "destination": "https://fruit-force.vercel.app/:path*"
         }
     ]
 }
