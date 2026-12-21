@@ -202,10 +202,10 @@ export const PROJECTS: readonly Project[] = Object.freeze([
         slug: 'fruit-force',
         title: 'Fruit Force',
         context: PROJECT_CONTEXTS.sideProject,
-        date: '2025',
+        date: 'December 2026',
         summary:
-            'A browser game built with Phaser inside a Vue app. Early build: the start menu and first scene.',
-        stack: ['Phaser', 'Vue', 'TypeScript', 'Vite'],
+            'A tower-defense game for the browser, built in Phaser. Plays on desktop, or on a phone held sideways.',
+        stack: ['Phaser', 'Vite'],
         visual: { kind: VISUAL_KINDS.icon, icon: ICONS.gameController, label: 'Game controller' },
         links: [{ label: 'Play it here →', url: APP_URLS.fruitForce }],
         category: PROJECT_CATEGORIES.app,
