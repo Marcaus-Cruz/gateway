@@ -2,7 +2,7 @@
 import BulletList from './BulletList.astro';
 import Tags from './Tags.astro';
 import { EMPLOYERS, EXPERIENCE_TEXT, experiencePath, type Employer } from '../data/experience';
-import { ROUTES, SECTION_IDS } from '../data/site';
+import { ROUTES } from '../data/site';
 
 interface Props {
     employer: Employer;
@@ -50,7 +50,7 @@ const nextEmployer = EMPLOYERS[(position + 1) % EMPLOYERS.length];
             </section>
         ))}
         <div class="mt-7 flex flex-wrap justify-between gap-3 border-t border-line pt-5 font-medium">
-            <a href={`${ROUTES.home}#${SECTION_IDS.projects}`} class="hover:text-accent">
+            <a href={ROUTES.projects} class="hover:text-accent">
                 {EXPERIENCE_TEXT.projectsLink}
             </a>
             <a href={experiencePath(nextEmployer)} class="text-accent hover:text-ink">

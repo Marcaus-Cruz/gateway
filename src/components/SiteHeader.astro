@@ -9,6 +9,9 @@ function isCurrent(href: string): boolean {
     if (!isPageLink) return false;
     return currentPath === href || currentPath.startsWith(`${href}/`);
 }
+function isResumeCurrent(): boolean {
+    return currentPath === ROUTES.resume;
+}
 ---
 
 <header class="sticky top-0 z-10 border-b border-line bg-ground/90 backdrop-blur">
@@ -38,6 +41,7 @@ function isCurrent(href: string): boolean {
             <li>
                 <a
                     href={ROUTES.resume}
+                    aria-current={isResumeCurrent() ? 'page' : undefined}
                     class="block rounded-full border border-accent px-4 py-2 text-accent hover:bg-accent hover:text-accent-ink"
                 >
                     Resume

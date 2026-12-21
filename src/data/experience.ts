@@ -35,7 +35,6 @@ export const EXPERIENCE_TEXT = Object.freeze({
     intro: 'Nearly five years across frontend, AWS backends and systems integration. Each role has its own link you can share.',
     rolesLabel: 'Employers',
     projectsLink: 'See the projects',
-    resumeLink: 'Download full resume',
     nextPrefix: 'Next:',
 });
 

@@ -1,0 +1,119 @@
+---
+import BulletList from '../components/BulletList.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import Tags from '../components/Tags.astro';
+import { EMPLOYERS, experiencePath } from '../data/experience';
+import { PROJECTS, PROJECT_CATEGORIES } from '../data/projects';
+import { EDUCATION, RESUME_TEXT } from '../data/resume';
+import { ROUTES, SITE, SOCIAL_LINKS } from '../data/site';
+import { SKILL_GROUPS } from '../data/skills';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const workProjects = PROJECTS.filter((project) => project.category === PROJECT_CATEGORIES.work);
+const SECTION_HEADING_CLASS =
+    'mb-5 border-b border-line pb-2 text-sm font-semibold tracking-widest text-muted uppercase';
+---
+
+<BaseLayout title={`${RESUME_TEXT.heading} · ${SITE.name}`} description={RESUME_TEXT.summary}>
+    <article class="mx-auto max-w-[860px] pt-16 pb-24 sm:pt-20">
+        <header class="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div class="min-w-0 flex-[1_1_420px]">
+                <h1 class="mb-3 font-display text-5xl leading-none font-bold tracking-tight">
+                    {SITE.name}
+                </h1>
+                <p class="mb-3 text-muted">{[SITE.location, SITE.email].join(' · ')}</p>
+                <ul class="flex flex-wrap gap-x-5 gap-y-1 font-medium">
+                    <li>
+                        <a href={`mailto:${SITE.email}`} class="text-accent hover:text-ink">
+                            Email
+                        </a>
+                    </li>
+                    {Object.values(SOCIAL_LINKS).map((social) => (
+                        <li>
+                            <a href={social.url} class="text-accent hover:text-ink">
+                                {social.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <ButtonLink href={ROUTES.resumePdf} download>
+                {RESUME_TEXT.downloadAction}
+            </ButtonLink>
+        </header>
+
+        <p class="mb-12 text-lg text-ink-soft">{RESUME_TEXT.summary}</p>
+
+        <section class="mb-12">
+            <h2 class={SECTION_HEADING_CLASS}>{RESUME_TEXT.experienceHeading}</h2>
+            <div class="space-y-10">
+                {EMPLOYERS.map((employer) => (
+                    <div>
+                        <div class="mb-1 flex flex-wrap items-baseline justify-between gap-x-4">
+                            <h3 class="font-display text-2xl font-bold">
+                                <a href={experiencePath(employer)} class="hover:text-accent">
+                                    {employer.name}
+                                </a>
+                            </h3>
+                            <p class="text-sm text-muted">
+                                {`${employer.location} · ${employer.dates}`}
+                            </p>
+                        </div>
+                        {employer.roles.map((role) => (
+                            <div class="mt-4">
+                                <p class="font-semibold">
+                                    {role.title}
+                                    <span class="font-normal text-muted">{` · ${role.dates}`}</span>
+                                </p>
+                                <BulletList items={role.highlights} />
+                            </div>
+                        ))}
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class={SECTION_HEADING_CLASS}>{RESUME_TEXT.projectsHeading}</h2>
+            <div class="space-y-6">
+                {workProjects.map((project) => (
+                    <div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                            <h3 class="font-semibold">{project.title}</h3>
+                            <p class="text-sm text-muted">{project.date}</p>
+                        </div>
+                        <p class="mt-1 text-[15px] text-ink-soft">{project.summary}</p>
+                        <p class="mt-1 text-sm text-muted">{project.stack.join(', ')}</p>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class={SECTION_HEADING_CLASS}>{RESUME_TEXT.skillsHeading}</h2>
+            <dl class="space-y-4">
+                {SKILL_GROUPS.map((group) => (
+                    <div class="flex flex-wrap gap-x-6 gap-y-2">
+                        <dt class="w-40 shrink-0 font-semibold">{group.name}</dt>
+                        <dd class="min-w-0 flex-1">
+                            <Tags tags={group.skills} />
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
+
+        <section>
+            <h2 class={SECTION_HEADING_CLASS}>{RESUME_TEXT.educationHeading}</h2>
+            {EDUCATION.map((education) => (
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <p>
+                        <span class="font-semibold">{education.degree}</span>
+                        <span class="text-muted">{` · ${education.school}`}</span>
+                    </p>
+                    <p class="text-sm text-muted">{education.date}</p>
+                </div>
+            ))}
+        </section>
+    </article>
+</BaseLayout>

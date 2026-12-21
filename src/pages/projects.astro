@@ -1,0 +1,53 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import { PROJECTS_BY_CATEGORY } from '../data/projects';
+import { SITE } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const PROJECTS_TEXT = Object.freeze({
+    heading: 'Projects',
+    intro: 'Work I built at Northwest Biofuel, apps you can open and try, and the websites I look after.',
+});
+
+function sectionId(category: string): string {
+    return `projects-${category}`;
+}
+---
+
+<BaseLayout title={`${PROJECTS_TEXT.heading} · ${SITE.name}`} description={PROJECTS_TEXT.intro}>
+    <div class="pt-16 pb-10 sm:pt-20">
+        <h1 class="mb-3 font-display text-5xl leading-none font-bold tracking-tight">
+            {PROJECTS_TEXT.heading}
+        </h1>
+        <p class="max-w-[620px] text-lg text-muted">{PROJECTS_TEXT.intro}</p>
+        <nav aria-label="Project groups" class="mt-6">
+            <ul class="flex flex-wrap gap-2">
+                {PROJECTS_BY_CATEGORY.map((group) => (
+                    <li>
+                        <a
+                            href={`#${sectionId(group.category)}`}
+                            class="block rounded-full border border-line-strong px-4 py-2 text-[15px] font-medium hover:border-accent hover:text-accent"
+                        >
+                            {group.heading}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    </div>
+    {PROJECTS_BY_CATEGORY.map((group) => (
+        <section aria-labelledby={sectionId(group.category)} class="pb-20">
+            <h2
+                id={sectionId(group.category)}
+                class="mb-7 scroll-mt-24 font-display text-3xl font-bold tracking-tight"
+            >
+                {group.heading}
+            </h2>
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-5">
+                {group.projects.map((project) => (
+                    <ProjectCard project={project} />
+                ))}
+            </div>
+        </section>
+    ))}
+</BaseLayout>

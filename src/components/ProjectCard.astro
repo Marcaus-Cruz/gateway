@@ -42,8 +42,10 @@ const { isFeatured } = project;
                 {link.label}
             </a>
         ))}
-        <div class="mt-auto pt-1.5">
-            <Tags tags={project.stack} />
-        </div>
+        {project.stack.length > 0 && (
+            <div class="mt-auto pt-1.5">
+                <Tags tags={project.stack} />
+            </div>
+        )}
     </div>
 </article>

@@ -6,7 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Tags from '../components/Tags.astro';
 import { EMPLOYERS, experiencePath } from '../data/experience';
-import { PROJECTS } from '../data/projects';
+import { HOME_PROJECTS } from '../data/projects';
 import { HIGHLIGHTS, HOME_TEXT, ROUTES, SECTION_IDS, SITE, SOCIAL_LINKS } from '../data/site';
 import { SKILL_GROUPS } from '../data/skills';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -33,7 +33,7 @@ const timelineRoles = EMPLOYERS.flatMap((employer) =>
             <p class="mb-8 max-w-[640px] text-muted">{HOME_TEXT.currentRole}</p>
             <div class="flex flex-wrap gap-3">
                 <ButtonLink href={`#${SECTION_IDS.projects}`}>{HOME_TEXT.primaryAction}</ButtonLink>
-                <ButtonLink href={ROUTES.resume} variant="secondary">
+                <ButtonLink href={ROUTES.resumePdf} variant="secondary">
                     {HOME_TEXT.resumeAction}
                 </ButtonLink>
             </div>
@@ -61,9 +61,13 @@ const timelineRoles = EMPLOYERS.flatMap((employer) =>
     </section>
 
     <section class="pb-24">
-        <SectionHeading id={SECTION_IDS.projects} text={HOME_TEXT.projectsHeading} />
+        <SectionHeading
+            id={SECTION_IDS.projects}
+            text={HOME_TEXT.projectsHeading}
+            link={{ label: HOME_TEXT.projectsLink, href: ROUTES.projects }}
+        />
         <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-5">
-            {PROJECTS.map((project) => (
+            {HOME_PROJECTS.map((project) => (
                 <ProjectCard project={project} />
             ))}
         </div>

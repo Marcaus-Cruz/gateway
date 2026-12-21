@@ -27,24 +27,14 @@
             "permanent": true
         },
         {
-            "source": "/projects",
-            "destination": "/#projects",
-            "permanent": true
-        },
-        {
             "source": "/projects/:slug",
-            "destination": "/#projects",
+            "destination": "/projects",
             "permanent": true
         },
         {
             "source": "/contact",
             "destination": "/#contact",
             "permanent": true
-        },
-        {
-            "source": "/resume",
-            "destination": "/Marcaus_Cruz_Resume.pdf",
-            "permanent": false
         }
     ],
     "rewrites": [

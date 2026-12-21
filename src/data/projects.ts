@@ -12,14 +12,42 @@ export const VISUAL_KINDS = Object.freeze({
 export const ICONS = Object.freeze({
     invoice: 'invoice',
     integrationHub: 'integration-hub',
+    gameController: 'game-controller',
+    leaderboard: 'leaderboard',
+    globe: 'globe',
+});
+
+/** Which list a project belongs to on /projects. */
+export const PROJECT_CATEGORIES = Object.freeze({
+    work: 'work',
+    app: 'app',
+    website: 'website',
+});
+
+export const PROJECT_CATEGORY_HEADINGS = Object.freeze({
+    [PROJECT_CATEGORIES.work]: 'Work at Northwest Biofuel',
+    [PROJECT_CATEGORIES.app]: 'Apps you can try',
+    [PROJECT_CATEGORIES.website]: 'Websites I manage',
+});
+
+/** Where each live app is served. Fruit Force is proxied under this site; the others have subdomains. */
+export const APP_URLS = Object.freeze({
+    fruitForce: '/fruit-force',
+    chickySandieReviews: 'https://chicky.marcauscruz.com',
+    familiaTrackilia: 'https://familia.marcauscruz.com',
+    northwestBiofuel: 'https://www.nwbiofuel.com',
+    northwestBiofuelPortal: 'https://portal.nwbiofuel.com',
+    joansCones: 'https://joanscones.com',
 });
 
 export const PROJECT_CONTEXTS = Object.freeze({
     northwestBiofuel: 'Northwest Biofuel',
     sideProject: 'Side project',
+    managedWebsite: 'Website I manage',
 });
 
 type VisualKind = (typeof VISUAL_KINDS)[keyof typeof VISUAL_KINDS];
+type ProjectCategory = (typeof PROJECT_CATEGORIES)[keyof typeof PROJECT_CATEGORIES];
 type IconName = (typeof ICONS)[keyof typeof ICONS];
 
 export type ProjectVisual =
@@ -43,7 +71,9 @@ export interface Project {
     stack: readonly string[];
     visual: ProjectVisual;
     links: readonly ProjectLink[];
+    category: ProjectCategory;
     isFeatured: boolean;
+    showsOnHome: boolean;
 }
 
 function defineProject(
@@ -55,7 +85,9 @@ function defineProject(
         details: Object.freeze([]),
         stack: Object.freeze([]),
         links: Object.freeze([]),
+        category: PROJECT_CATEGORIES.work,
         isFeatured: false,
+        showsOnHome: true,
         ...project,
     });
 }
@@ -146,8 +178,99 @@ export const PROJECTS: readonly Project[] = Object.freeze([
             image: chickySandieReviewsScreenshot,
             label: 'Chicky Sandie Reviews, new review screen',
         },
-        links: [{ label: 'Open the web app ↗', url: 'https://csr-web.vercel.app/' }],
+        links: [{ label: 'Open the app ↗', url: APP_URLS.chickySandieReviews }],
+        category: PROJECT_CATEGORIES.app,
+    }),
+    defineProject({
+        slug: 'familia-trackilia',
+        title: 'familia Trackilia',
+        context: PROJECT_CONTEXTS.sideProject,
+        date: 'December 2026',
+        summary:
+            'Family challenges: everyone logs a daily score, like steps or minutes read, and climbs a shared leaderboard.',
+        details: [
+            'Google sign-in, invite links, challenge chat and an evening reminder by push notification.',
+            'Built for phones first, with bottom sheets and tabs, and a two-column layout on desktop.',
+        ],
+        stack: ['Vue', 'TypeScript', 'Vercel Functions', 'Postgres'],
+        visual: { kind: VISUAL_KINDS.icon, icon: ICONS.leaderboard, label: 'Leaderboard' },
+        links: [{ label: 'Open the app ↗', url: APP_URLS.familiaTrackilia }],
+        category: PROJECT_CATEGORIES.app,
+        showsOnHome: false,
+    }),
+    defineProject({
+        slug: 'fruit-force',
+        title: 'Fruit Force',
+        context: PROJECT_CONTEXTS.sideProject,
+        date: '2025',
+        summary:
+            'A browser game built with Phaser inside a Vue app. Early build: the start menu and first scene.',
+        stack: ['Phaser', 'Vue', 'TypeScript', 'Vite'],
+        visual: { kind: VISUAL_KINDS.icon, icon: ICONS.gameController, label: 'Game controller' },
+        links: [{ label: 'Play it here →', url: APP_URLS.fruitForce }],
+        category: PROJECT_CATEGORIES.app,
+        showsOnHome: false,
+    }),
+    defineProject({
+        slug: 'northwest-biofuel-website',
+        title: 'nwbiofuel.com',
+        context: PROJECT_CONTEXTS.managedWebsite,
+        date: '2026',
+        summary:
+            'The company website, with service pages and a booking form that turns every request into a Salesforce Lead carrying its Google Ads click.',
+        stack: ['JavaScript', 'Salesforce', 'Google Ads', 'GA4'],
+        visual: { kind: VISUAL_KINDS.icon, icon: ICONS.globe, label: 'Website' },
+        links: [{ label: 'Visit nwbiofuel.com ↗', url: APP_URLS.northwestBiofuel }],
+        category: PROJECT_CATEGORIES.website,
+        showsOnHome: false,
+    }),
+    defineProject({
+        slug: 'northwest-biofuel-portal',
+        title: 'portal.nwbiofuel.com',
+        context: PROJECT_CONTEXTS.managedWebsite,
+        date: '2026',
+        summary:
+            'The customer portal: invoices, autopay, visit photos, FOG reports and service requests for 1,807 accounts.',
+        stack: ['Experience Cloud', 'LWC', 'Stripe'],
+        visual: { kind: VISUAL_KINDS.icon, icon: ICONS.globe, label: 'Website' },
+        links: [{ label: 'Visit the portal ↗', url: APP_URLS.northwestBiofuelPortal }],
+        category: PROJECT_CATEGORIES.website,
+        showsOnHome: false,
+    }),
+    defineProject({
+        slug: 'joans-cones',
+        title: "Joan's Cones",
+        context: PROJECT_CONTEXTS.managedWebsite,
+        date: 'Ongoing',
+        summary: "The website for Joan's Cones, including the event booking form.",
+        stack: ['Square Online'],
+        visual: { kind: VISUAL_KINDS.icon, icon: ICONS.globe, label: 'Website' },
+        links: [{ label: 'Visit joanscones.com ↗', url: APP_URLS.joansCones }],
+        category: PROJECT_CATEGORIES.website,
+        showsOnHome: false,
+    }),
+    defineProject({
+        slug: 'elements-enterprise',
+        title: 'Elements Enterprise',
+        context: PROJECT_CONTEXTS.managedWebsite,
+        date: 'Ongoing',
+        summary: 'The website for Elements Enterprise.',
+        visual: { kind: VISUAL_KINDS.icon, icon: ICONS.globe, label: 'Website' },
+        category: PROJECT_CATEGORIES.website,
+        showsOnHome: false,
     }),
 ]);
 
-export type { VisualKind };
+export const HOME_PROJECTS = Object.freeze(PROJECTS.filter((project) => project.showsOnHome));
+
+export const PROJECTS_BY_CATEGORY = Object.freeze(
+    Object.values(PROJECT_CATEGORIES).map((category) =>
+        Object.freeze({
+            category,
+            heading: PROJECT_CATEGORY_HEADINGS[category],
+            projects: Object.freeze(PROJECTS.filter((project) => project.category === category)),
+        })
+    )
+);
+
+export type { ProjectCategory, VisualKind };

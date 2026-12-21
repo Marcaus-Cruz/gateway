@@ -3,7 +3,9 @@
 export const ROUTES = Object.freeze({
     home: '/',
     experience: '/experience',
-    resume: '/Marcaus_Cruz_Resume.pdf',
+    projects: '/projects',
+    resume: '/resume',
+    resumePdf: '/Marcaus_Cruz_Resume.pdf',
 });
 
 export const SECTION_IDS = Object.freeze({
@@ -32,7 +34,7 @@ export const SOCIAL_LINKS = Object.freeze({
 });
 
 export const NAVIGATION_LINKS = Object.freeze([
-    Object.freeze({ label: 'Projects', href: `${ROUTES.home}#${SECTION_IDS.projects}` }),
+    Object.freeze({ label: 'Projects', href: ROUTES.projects }),
     Object.freeze({ label: 'Experience', href: ROUTES.experience }),
     Object.freeze({ label: 'Skills', href: `${ROUTES.home}#${SECTION_IDS.skills}` }),
     Object.freeze({ label: 'Contact', href: `${ROUTES.home}#${SECTION_IDS.contact}` }),
@@ -48,6 +50,7 @@ export const HOME_TEXT = Object.freeze({
     resumeAction: 'Download resume',
     portraitAlt: 'Marcaus Cruz in Paris, with the Eiffel Tower behind him',
     projectsHeading: 'Projects',
+    projectsLink: 'All projects and apps →',
     experienceHeading: 'Experience',
     experienceLink: 'Full details →',
     skillsHeading: 'Skills',
