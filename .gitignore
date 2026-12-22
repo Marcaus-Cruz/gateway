@@ -31,3 +31,7 @@ coverage
 
 # Astro
 .astro
+resume/*.aux
+resume/*.log
+resume/*.out
+resume/*.pdf

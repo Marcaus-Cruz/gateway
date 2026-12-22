@@ -24,3 +24,7 @@ npm run format   # Prettier
 | Redirects from the old site's URLs                   | `vercel.json`                      |
 
 Adding a project or a job is adding an entry to its registry; no page needs editing. Images go in `src/assets/images` and are resized and converted to WebP at build time.
+
+## Resume PDF
+
+`public/Marcaus_Cruz_Resume.pdf` is built from `resume/Marcaus_Cruz_Resume.tex`: run `xelatex Marcaus_Cruz_Resume.tex` in that folder (or upload it to Overleaf with the XeLaTeX compiler) and copy the PDF into `public/`.

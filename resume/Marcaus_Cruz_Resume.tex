@@ -1,0 +1,168 @@
+% Marcaus Cruz - Resume (clean layout: single column, roles grouped by company, one-line bullets)
+% Compiles with XeLaTeX, LuaLaTeX or pdfLaTeX (Overleaf: any compiler works).
+% Open Sans is used when it is installed; otherwise a Helvetica-style fallback.
+\documentclass[9pt]{extarticle}
+
+\usepackage[letterpaper, top=0.36in, bottom=0.3in, left=0.6in, right=0.6in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \IfFileExists{opensans.sty}
+    {\usepackage[default]{opensans}}
+    {\usepackage[scaled=0.95]{helvet}\renewcommand{\familydefault}{\sfdefault}}
+\else
+  \usepackage{fontspec}
+  % Open Sans by file name: this is how TeX Live's opensans package (and Overleaf) provides it.
+  \IfFontExistsTF{OpenSans-Regular.ttf}
+    {\setmainfont{OpenSans}[Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+                            ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]}
+    {\setmainfont{TeX Gyre Heros}}
+\fi
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Look ----------
+\definecolor{accent}{RGB}{52, 84, 140}
+\definecolor{quiet}{RGB}{90, 90, 90}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.3em, labelsep=0.5em, itemsep=0.4pt, topsep=1.2pt, parsep=0pt, partopsep=0pt}
+\renewcommand{\labelitemi}{\raisebox{0.1ex}{\scriptsize\textbullet}}
+\emergencystretch=1em
+
+% ---------- Building blocks ----------
+\newcommand{\separator}{\hspace{0.5em}{\color{quiet}|}\hspace{0.5em}}
+% \resumeSection{TITLE}
+\newcommand{\resumeSection}[1]{%
+  \vspace{5.5pt}%
+  {\color{accent}\bfseries\MakeUppercase{#1}}\par
+  \vspace{-5pt}{\color{accent}\rule{\linewidth}{0.6pt}}\par
+  \vspace{0pt}%
+}
+% \resumeEmployer{Employer}{Location}{Dates}
+\newcommand{\resumeEmployer}[3]{%
+  \vspace{3pt}%
+  \textbf{#1}{\color{quiet}\separator #2}\hfill #3\par
+}
+% \resumeTitle{Job title}{Dates, or empty when the employer line already carries them}
+\newcommand{\resumeTitle}[2]{%
+  \vspace{2pt}%
+  \textit{#1}\hfill{\color{quiet}#2}\par
+}
+% \resumeProject{Name}{Stack}{Date}
+\newcommand{\resumeProject}[3]{%
+  \vspace{3pt}%
+  \textbf{#1}{\color{quiet}\separator\textit{#2}}\hfill #3\par
+}
+
+\begin{document}
+\fontsize{9.3}{11.15}\selectfont
+
+% ---------- Header ----------
+\begin{center}
+  {\fontsize{24}{27}\selectfont\bfseries Marcaus Cruz}\\[5pt]
+  \fontsize{8.7}{11}\selectfont
+  Vancouver, WA\separator
+  \href{https://www.marcauscruz.com}{marcauscruz.com}\separator
+  \href{mailto:marcauscruz@gmail.com}{marcauscruz@gmail.com}\separator
+  \href{https://github.com/Marcaus-Cruz}{github.com/Marcaus-Cruz}\separator
+  \href{https://www.linkedin.com/in/marcaus-cruz}{linkedin.com/in/marcaus-cruz}
+\end{center}
+\vspace{-3pt}
+Software engineer with nearly five years across frontend, AWS backends and systems integration. Lead developer at a
+field-services company, owning Salesforce, MuleSoft and every integration from order to cash.
+
+% ---------- Experience ----------
+\resumeSection{Experience}
+
+\resumeEmployer{Northwest Biofuel}{Portland, OR}{July 2026 -- Present}
+\resumeTitle{Systems Integration Engineer}{}
+\begin{itemize}
+  \item Lead developer owning every integration across Salesforce, MuleSoft, QuickBooks, OptimoRoute and Samsara.
+  \item Shipped 250+ features across 14 repositories in five months, from routing to billing to customer self-service.
+  \item Built out order-to-cash on MuleSoft (Mule 4, DataWeave): auto-sent invoices, Stripe autopay, Twilio texts.
+  \item Moved Samsara and HazTrack integrations into MuleSoft, replacing hourly polling with event-driven writes.
+  \item Stood up Grafana log conventions, daily integration health checks and a weekday production change audit.
+  \item Authored 20+ Claude Code agent skills and scheduled audit agents; every change ships through diff review.
+\end{itemize}
+\resumeTitle{Salesforce Developer \& IT Administrator}{}
+\begin{itemize}
+  \item Develop and administer the production org (3,000+ accounts, 32,000+ work orders) in Apex, Flows and LWC.
+  \item Cut scheduled Apex jobs from 98 to 75 of a 100-job cap by grouping jobs and replacing polling with events.
+  \item Re-engineered inherited Apex and Flow automation: removed abandoned classes and fixed 77 defects.
+  \item Built one-click DocuSign agreements and a web booking flow that creates Leads with Google Ads attribution.
+  \item Built one driver proof-of-delivery form across three OptimoRoute accounts and a live Leaflet asset map.
+  \item Run company IT: Google Workspace, Salesforce users, Jira, phone lines and new-hire setup in seven systems.
+\end{itemize}
+
+\resumeEmployer{Exponential Entertainment Inc.}{Seattle, WA (Remote)}{May 2022 -- September 2025}
+\resumeTitle{Software Engineer II}{June 2023 -- September 2025}
+\begin{itemize}
+  \item Managed production AWS database systems, protecting the quality, integrity and security of user data.
+  \item Modernized Node/JS architecture and builds through root-cause debugging and daily code reviews.
+  \item Lead Frontend Engineer on promotional products for MAX, Paramount and FOX across 40+ contracts.
+  \item Built 20 custom JavaScript game engines for HollywoodPlayer, driving millions of playthroughs.
+\end{itemize}
+\resumeTitle{Software Engineer I}{May 2022 -- June 2023}
+\begin{itemize}
+  \item Maintained scalable AWS backend systems compatible across browsers, mobile and Set Top Boxes.
+  \item Shipped monthly Game Room updates (Webpack, Google/Amazon services) on Comcast, Contour and Verizon.
+  \item Created an AI image-recognition search tool (AWS Rekognition) over terabytes of product assets.
+  \item Engineered Vue components in TypeScript for Clipology, supporting growth to 190,000+ player accounts.
+\end{itemize}
+
+\resumeEmployer{Western Washington University, Computer Science Department}{Bellingham, WA}{January 2021 -- December 2021}
+\resumeTitle{Junior Frontend Engineer}{}
+\begin{itemize}
+  \item Led the frontend of the CAAML web tool, visualizing machine learning outputs for class scheduling in D3.
+\end{itemize}
+
+% ---------- Projects ----------
+\resumeSection{Projects}
+
+\resumeProject{Profit-Margin Routing Engine}{TypeScript, Node, Docker, Railway}{December 2026}
+\begin{itemize}
+  \item Plans routes for three dispatch accounts by maximum profit, costed with pure functions on live Salesforce data.
+  \item Searches slider-weighted objectives under hard rules, then sends the plan to OptimoRoute in one click.
+\end{itemize}
+
+\resumeProject{Invoice Action Center}{Salesforce LWC, Apex, MuleSoft, QuickBooks, Stripe}{December 2026}
+\begin{itemize}
+  \item Mirrors the QuickBooks invoices page inside Salesforce: overdue view, credit freeze, activity per invoice.
+  \item Staff edit lines, send invoices and reminders, and charge a saved card through Stripe in one place.
+\end{itemize}
+
+\resumeProject{Customer Portal and Customer Action Center}{Experience Cloud, LWC, Apex, Stripe}{November 2026}
+\begin{itemize}
+  \item Self-service portal with logins for 1,807 accounts: invoices, autopay, visit photos, FOG reports, requests.
+  \item Customer Action Center puts portal requests and customer text tasks on one staff page with an activity log.
+\end{itemize}
+
+\resumeProject{FOG Report Automation}{Node.js, Playwright, GitHub Actions}{August 2026}
+\begin{itemize}
+  \item Files grease-trap pump-out reports with municipal portals when a Salesforce work order completes.
+  \item Filed 1,315 reports in three months, with duplicate guards and a receipt written back for every attempt.
+\end{itemize}
+
+% ---------- Skills ----------
+\resumeSection{Skills}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1.2em}}X@{}}
+  \textbf{Languages} & JavaScript/TypeScript, Apex, DataWeave, SOQL/SQL, Python, HTML5, CSS/SASS, Java, C, Bash \\
+  \textbf{Platforms} & Salesforce (Apex, Flows, LWC, Experience Cloud), MuleSoft Anypoint, AWS, Stripe, Twilio, DocuSign \\
+  \textbf{Frameworks} & Node, React, Next.js, Vue, Vite, Webpack, Playwright, Flask, jQuery, D3, Leaflet \\
+  \textbf{AI Engineering} & Claude Code, prompt and context engineering, agent skills, MCP connectors, scheduled agents \\
+  \textbf{Practices \& Tools} & System design, API design, event-driven architecture, CI/CD, Docker, Git, Grafana, Jira \\
+\end{tabularx}
+
+% ---------- Education ----------
+\resumeSection{Education}
+\vspace{3pt}
+\textbf{Bachelor of Science in Computer Science}{\color{quiet}\separator Western Washington University, Bellingham, WA}\hfill December 2021\par
+
+\end{document}
