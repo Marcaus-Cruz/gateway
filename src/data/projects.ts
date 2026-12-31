@@ -38,6 +38,7 @@ export const APP_URLS = Object.freeze({
     northwestBiofuel: 'https://www.nwbiofuel.com',
     northwestBiofuelPortal: 'https://portal.nwbiofuel.com',
     joansCones: 'https://joanscones.com',
+    elementEnterprise: 'https://elemententerprise.com',
 });
 
 export const PROJECT_CONTEXTS = Object.freeze({
@@ -250,12 +251,15 @@ export const PROJECTS: readonly Project[] = Object.freeze([
         showsOnHome: false,
     }),
     defineProject({
-        slug: 'elements-enterprise',
-        title: 'Elements Enterprise',
+        slug: 'element-enterprise',
+        title: 'Element Enterprise',
         context: PROJECT_CONTEXTS.managedWebsite,
         date: 'Ongoing',
-        summary: 'The website for Elements Enterprise.',
+        summary:
+            'The website for Element Enterprise Heating & Air Conditioning, a family-owned HVAC company in Kalispell, Montana.',
+        stack: ['WordPress'],
         visual: { kind: VISUAL_KINDS.icon, icon: ICONS.globe, label: 'Website' },
+        links: [{ label: 'Visit elemententerprise.com ↗', url: APP_URLS.elementEnterprise }],
         category: PROJECT_CATEGORIES.website,
         showsOnHome: false,
     }),
